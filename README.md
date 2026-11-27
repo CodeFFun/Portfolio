@@ -1,74 +1,74 @@
-# Sanket Sharma — Portfolio
+# Sanket Sharma
 
-A terminal-flavoured personal site inspired by [jasoncameron.dev](https://jasoncameron.dev), built with
-Next.js 16 (App Router, Cache Components), with color schemes inspired by Neovim themes
-(Tokyo Night, Kanagawa, Rosé Pine and Rosé Pine Dawn).
+**AI/ML Engineer · Aspiring AI Safety Researcher · Full-Stack Developer**
+📍 Kathmandu, Nepal
 
-Projects are pulled from GitHub for **only** these repositories:
-`simulation_basketball`, `basketball_prediction`, `FormFlow`.
+I build machine-learning systems and full-stack products, and I'm getting into AI safety research. Lately I've
+been training neural networks that simulate and predict basketball, and building FormFlow, a form builder SaaS
+with teams and billing.
 
-## Run it
+[GitHub](https://github.com/CodeFFun) · [LinkedIn](https://www.linkedin.com/in/sanket-sharma-281601279/) ·
+[Book a call](https://cal.com/sanket-sharma-qv3q2r) · [Email](mailto:sanket.apply001@gmail.com)
 
-```bash
-npm install
-npm run dev
-```
+---
 
-Open http://localhost:3000. For a production build: `npm run build && npm start`.
+## Featured projects
 
-## Customise
+### 🏀 Basketball Action Simulator · [live](https://www.basketballtactics.live/) · [code](https://github.com/CodeFFun/simulation_basketball)
 
-Everything personal is in [`src/config/site.ts`](src/config/site.ts):
+An NBA strategy recommender that simulates whole plays. Built on 632 games of 25 Hz SportVU player-tracking
+data: an LSTM autoencoder clusters possessions into 6 offensive strategies, mixture-density networks generate
+player movement and defensive responses, and an expected-value planner chooses to shoot, dribble or pass at each
+step. Served through FastAPI with animated play recommendations, deployed with Docker on AWS EC2.
 
-| Field | What it controls |
-| --- | --- |
-| `repos` | Which GitHub repos are featured (and their order) |
-| `projectMeta` | Title, description and tags per repo. Used when the repo has no GitHub description/topics, and as offline fallback |
-| `links` | GitHub / LinkedIn / X / email, plus `cal` (Cal.com booking link, see below). Empty strings are hidden |
-| `location`, `timezone` | The "Currently based in" card and its live clock |
-| `research` | Papers. Each gets a card on the home page and `/research`, plus its own page at `/research/<slug>` (abstract, findings, figures, limitations, PDF download). Put the PDF and figures in `public/papers/` |
-| `resume` | Path of the downloadable PDF (`public/resume.pdf`). The Download / View PDF buttons appear when the file exists |
-| `about`, `toolbox` | The About page |
-| `contactForm` | Formspree form ID for the contact form (see below) |
-| `counterNamespace` | Page-view count in the footer via the public [Abacus](https://github.com/JasonLovesDoggo/abacus) API. Set to `""` to hide it |
+`Python` `PyTorch` `XGBoost` `FastAPI` `Docker` `AWS`
 
-The Resume page content lives in [`src/config/resume.ts`](src/config/resume.ts). Update it together with the PDF.
+### 🎯 NBA Shot Prediction API · [live](https://shot.basketballtactics.live/) · [code](https://github.com/CodeFFun/basketball_prediction)
 
-> Tip: adding a description and topics to a repo on GitHub overrides `projectMeta` automatically.
+Predicts whether a shot goes in from court position and game context. Compares logistic regression, decision
+tree, XGBoost and histogram gradient boosting, returning all four models' probabilities from one `/predict`
+endpoint, with an interactive court UI. Containerized, pushed to Amazon ECR and deployed on EC2.
 
-## How the GitHub data works
+`Python` `scikit-learn` `XGBoost` `FastAPI` `Docker` `AWS`
 
-`src/lib/github.ts` fetches the profile, the three repos, their languages and recent commits in one
-`'use cache'` function with `cacheLife('hours')`. Pages are prerendered statically and regenerated in
-the background at most once an hour, so visitors never hit GitHub's rate limit. If GitHub is
-unreachable the site falls back to `projectMeta` and retries within minutes. The footer status dot
-turns yellow while that happens.
+### 📝 FormFlow · [live](https://formflow.sanketkoprofile.tech/) · [code](https://github.com/CodeFFun/FormFlow)
 
-Optional: set `GITHUB_TOKEN` (a token with no scopes is enough) in `.env.local` or your host's env vars
-to raise the API limit from 60 to 5,000 requests/hour.
+A full-stack form builder SaaS with organizations and teams, sharing, submissions, notifications and billing.
+Next.js 16 and React 19 on the front end, an Express 5 API backed by MongoDB and Redis, JWT auth with refresh-token
+rotation, and a CI/CD pipeline that builds Docker images and deploys to AWS EC2 on every merge.
 
-## Contact: email and Cal.com
+`TypeScript` `Next.js` `Express` `MongoDB` `Redis` `Docker` `GitHub Actions`
 
-The **Let's Connect** card has two buttons:
+---
 
-- **Send an email** opens a contact form. Messages go through [Formspree](https://formspree.io), which emails
-  them to you and keeps a copy in its dashboard; reply straight from your inbox. Set `contactForm` to your form ID
-  (the part after `formspree.io/f/`). If it's empty or Formspree is unreachable, the form falls back to opening the
-  visitor's email app with the message pre-filled.
+## Research
 
-- **Book a call** opens your [Cal.com](https://cal.com) booking page in a popup on the site (themed to match).
-  Set `links.cal` to your Cal.com username or `username/event-slug`; leave it empty to hide the button.
+### [The Cartel Outlives Its Members: Inherited Price History Sustains LLM Pricing Cartels After Agent Replacement](https://apartresearch.com/sprints/projects/the-cartel-outlives-its-members-inherited-price-history-sustains-llm-pricing-cartels-after-agent-replacement-ggns)
 
-## Structure
+*Silu Sharma, Sanket Sharma* · Apart Research, AI Collusion Research Sprint · Oct 2026 · hackathon paper, not peer-reviewed
 
-```
-src/
-  app/            layout, home, /about, /resume, /projects, /research (+ /research/[slug]), global styles (color schemes)
-  components/     navbar, footer, project + research cards, dashboard cards (theme, clock, commits, GitHub)
-  config/site.ts  all personal content
-  lib/            GitHub data layer, theme store, hooks, formatting
-```
+When LLM pricing agents form a cartel, does replacing them break it? Mostly not. Swapping one firm for a model
+that never colludes on its own kept most of the markup, and replacing both firms still kept about half. The
+inherited price history, not the surviving agent, sustains the cartel, and only an explicit instruction to
+compete collapses it quickly.
 
-## Deploy
+[Read the paper (PDF)](public/papers/cartel-outlives-its-members.pdf) · [Code & data](https://github.com/silu101/llm-cartel-replacement)
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No configuration needed.
+---
+
+## Experience & education
+
+- **Software Developer Intern**, RealHRsoft · Kathmandu · Aug 2024 – Dec 2024
+- **BSc Computer Science**, Coventry University · Kathmandu · 2023 – 2026
+
+## Toolbox
+
+**Languages** Python, TypeScript, JavaScript · **Web** Next.js, React, Express, FastAPI ·
+**Data & ML** PyTorch, scikit-learn, XGBoost, TensorFlow, pandas · **Data stores** MongoDB, Redis, MySQL ·
+**Ops** Docker, GitHub Actions, AWS
+
+📄 [Resume (PDF)](public/resume.pdf)
+
+---
+
+<sub>This repository is the source of my portfolio site, built with Next.js. Project cards pull live data from GitHub.</sub>
