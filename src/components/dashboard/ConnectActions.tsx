@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState, useRef } from "react";
-import { CheckCircle2, Mail, Send, Video, X } from "lucide-react";
+import { CheckCircle2, Mail, Send, X } from "lucide-react";
+import { CalButton } from "./CalButton";
 import { siteConfig } from "@/config/site";
 import { sendContact, type ContactFields, type ContactState } from "@/app/actions/contact";
 
-const { email, booking } = siteConfig.links;
+const { email } = siteConfig.links;
 
 export const CONTACT_DIALOG_ID = "contact-dialog";
 
@@ -15,17 +16,7 @@ function mailto(fields?: ContactFields) {
   return `mailto:${email}?${params.toString().replace(/\+/g, "%20")}`;
 }
 
-// Without a booking page, open a Google Calendar invite to me that the visitor can add Meet to.
-const meetHref =
-  booking ||
-  `https://calendar.google.com/calendar/render?${new URLSearchParams({
-    action: "TEMPLATE",
-    text: `Chat with ${siteConfig.name}`,
-    details: "Click “Add Google Meet video conferencing” before saving to include a call link.",
-    add: email,
-  })}`;
-
-/** "Send an email" (contact form in a dialog) and "Google Meet" buttons for the Connect card. */
+/** "Send an email" (contact form in a dialog) and "Book a call" (Cal.com) buttons for the Connect card. */
 export function ConnectActions() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
@@ -37,9 +28,7 @@ export function ConnectActions() {
         <button className="btn" onClick={() => dialog.current?.showModal()}>
           <Mail size={15} aria-hidden /> Send an email
         </button>
-        <a className="btn btn--ghost" href={meetHref} target="_blank" rel="noreferrer">
-          <Video size={15} aria-hidden /> {booking ? "Book a Google Meet" : "Schedule a Google Meet"}
-        </a>
+        <CalButton />
       </div>
 
       <dialog

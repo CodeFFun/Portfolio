@@ -24,11 +24,12 @@ Everything personal is in [`src/config/site.ts`](src/config/site.ts):
 | --- | --- |
 | `repos` | Which GitHub repos are featured (and their order) |
 | `projectMeta` | Title, description and tags per repo. Used when the repo has no GitHub description/topics, and as offline fallback |
-| `links` | GitHub / LinkedIn / X / email, plus `booking` (Google booking page, see below). Empty strings are hidden |
+| `links` | GitHub / LinkedIn / X / email, plus `cal` (Cal.com booking link, see below). Empty strings are hidden |
 | `location`, `timezone` | The "Currently based in" card and its live clock |
 | `research` | Papers. Each gets a card on the home page and `/research`, plus its own page at `/research/<slug>` (abstract, findings, figures, limitations, PDF download). Put the PDF and figures in `public/papers/` |
 | `resume` | Path of the downloadable PDF (`public/resume.pdf`). The Download / View PDF buttons appear when the file exists |
 | `about`, `toolbox` | The About page |
+| `contactForm` | Formspree form ID for the contact form (see below) |
 | `counterNamespace` | Page-view count in the footer via the public [Abacus](https://github.com/JasonLovesDoggo/abacus) API. Set to `""` to hide it |
 
 The Resume page content lives in [`src/config/resume.ts`](src/config/resume.ts). Update it together with the PDF.
@@ -46,25 +47,17 @@ turns yellow while that happens.
 Optional: set `GITHUB_TOKEN` (a token with no scopes is enough) in `.env.local` or your host's env vars
 to raise the API limit from 60 to 5,000 requests/hour.
 
-## Contact: email and Google Meet
+## Contact: email and Cal.com
 
 The **Let's Connect** card has two buttons:
 
-- **Send an email** opens a contact form. Messages are emailed to `links.email` with the visitor's address as
-  Reply-To. To enable direct sending, set these environment variables (in `.env.local`, or your host's settings):
+- **Send an email** opens a contact form. Messages go through [Formspree](https://formspree.io), which emails
+  them to you and keeps a copy in its dashboard; reply straight from your inbox. Set `contactForm` to your form ID
+  (the part after `formspree.io/f/`). If it's empty or Formspree is unreachable, the form falls back to opening the
+  visitor's email app with the message pre-filled.
 
-  ```
-  SMTP_USER=you@gmail.com
-  SMTP_PASS=your-16-character-app-password
-  ```
-
-  For Gmail, create an app password at https://myaccount.google.com/apppasswords (2-Step Verification must be on).
-  `SMTP_HOST` / `SMTP_PORT` default to Gmail (`smtp.gmail.com`, `465`). Until these are set, the form falls back
-  to opening the visitor's email app with the message pre-filled.
-
-- **Google Meet**: create an appointment schedule in Google Calendar (Create → Appointment schedule, with Google
-  Meet as the location), copy its booking-page link into `links.booking`. Visitors then pick a free slot and get
-  a Meet link automatically. Until then, the button opens a pre-filled Google Calendar invite to you.
+- **Book a call** opens your [Cal.com](https://cal.com) booking page in a popup on the site (themed to match).
+  Set `links.cal` to your Cal.com username or `username/event-slug`; leave it empty to hide the button.
 
 ## Structure
 

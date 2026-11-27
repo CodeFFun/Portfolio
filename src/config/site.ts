@@ -169,15 +169,19 @@ export const siteConfig = {
   // until it exists the Resume page shows "coming soon".
   resume: "/resume.pdf",
 
+  // Formspree form ID (from formspree.io/f/<id>). Contact-form messages are emailed to you
+  // through it. Leave "" to have the form open the visitor's email app instead.
+  contactForm: "maeokrrp",
+
   // Leave a field empty ("") to hide it.
   links: {
     github: "https://github.com/CodeFFun",
     linkedin: "https://www.linkedin.com/in/sanket-sharma-281601279/",
     x: "",
     email: "sanket.apply001@gmail.com",
-    // Google Calendar appointment-schedule ("booking page") URL. Bookings get a Google Meet
-    // link automatically. Leave "" to open a pre-filled Google Calendar invite instead.
-    booking: "",
+    // Cal.com booking link: your username, or username/event (e.g. "name/30min").
+    // Opens as a booking popup on the site. Leave "" to hide the button.
+    cal: "sanket-sharma-qv3q2r",
   },
 
   // "Currently based in" card and the About page. timezone must be an IANA name.

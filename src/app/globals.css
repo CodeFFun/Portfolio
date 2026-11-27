@@ -62,7 +62,10 @@
   box-sizing: border-box;
 }
 
+/* Every size is in rem, so this one value scales the whole site with the screen:
+   16px up to ~1024px wide, ~18px at 1440px, capped at 19px on large monitors. */
 html {
+  font-size: clamp(16px, 0.45vw + 11.4px, 19px);
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
@@ -75,7 +78,7 @@ body {
   background: var(--base);
   color: var(--text);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s, color 0.25s;
@@ -112,9 +115,9 @@ button {
 
 .container {
   width: 100%;
-  max-width: 900px;
+  max-width: 66rem;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 clamp(16px, 3vw, 40px);
 }
 
 main.container {
@@ -122,7 +125,7 @@ main.container {
 }
 
 .muted { color: var(--subtext0); }
-.small { font-size: 12px; }
+.small { font-size: 0.75rem; }
 .accent { color: var(--accent); }
 
 .clamp-2 {
@@ -138,7 +141,7 @@ main.container {
   gap: 6px;
   color: var(--accent);
   border-bottom: 1px dashed currentColor;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.4;
   white-space: nowrap;
   transition: gap 0.2s;
@@ -204,7 +207,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
 }
 
 .nav__links a {
@@ -225,7 +228,7 @@ main.container {
 }
 
 .hero h1 {
-  font-size: clamp(26px, 6vw, 36px);
+  font-size: clamp(1.625rem, 6vw, 2.25rem);
   font-weight: 700;
   color: var(--text);
   margin-bottom: 20px;
@@ -238,9 +241,9 @@ main.container {
 }
 
 .hero__lead {
-  max-width: 640px;
+  max-width: 44rem;
   color: var(--subtext1);
-  font-size: 15.5px;
+  font-size: 0.9688rem;
   line-height: 1.75;
 }
 
@@ -267,7 +270,7 @@ main.container {
   align-items: center;
   gap: 14px;
   margin-top: 24px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .divider {
@@ -300,7 +303,7 @@ main.container {
   align-items: center;
   gap: 6px;
   color: var(--subtext1);
-  font-size: 13px;
+  font-size: 0.8125rem;
   transition: color 0.2s;
 }
 
@@ -320,7 +323,7 @@ main.container {
   list-style: none;
   margin: 36px 0 0;
   padding: 0;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   color: var(--subtext1);
 }
 
@@ -333,7 +336,7 @@ main.container {
 .stack__slash {
   margin: 0 14px;
   color: var(--accent);
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .stack__dot {
@@ -360,7 +363,7 @@ main.container {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: clamp(22px, 5vw, 28px);
+  font-size: clamp(1.375rem, 5vw, 1.75rem);
 }
 
 .section__head h2 svg {
@@ -368,7 +371,7 @@ main.container {
 }
 
 .section__title {
-  font-size: 20px;
+  font-size: 1.25rem;
   margin-bottom: 16px;
 }
 
@@ -386,7 +389,7 @@ main.container {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -403,7 +406,7 @@ main.container {
 }
 
 .card__hint {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--accent);
 }
 
@@ -422,7 +425,7 @@ main.container {
   border-radius: 10px;
   background: var(--accent);
   color: var(--base);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.2s, transform 0.1s;
@@ -440,7 +443,7 @@ main.container {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 20px;
 }
 
@@ -484,7 +487,7 @@ main.container {
   gap: 3px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -509,7 +512,7 @@ main.container {
   background: var(--mantle);
   border-radius: 8px;
   padding: 10px 12px;
-  font-size: 10.5px;
+  font-size: 0.6562rem;
   line-height: 1.5;
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5);
   transition: transform 0.25s;
@@ -615,12 +618,12 @@ main.container {
 }
 
 .project-card__body h3 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .project-card__body p {
   color: var(--subtext1);
-  font-size: 13.5px;
+  font-size: 0.8438rem;
 }
 
 .research-list {
@@ -632,7 +635,7 @@ main.container {
 .research-card {
   position: relative;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: clamp(280px, 32%, 420px) minmax(0, 1fr);
   padding: 0;
   overflow: hidden;
 }
@@ -678,7 +681,7 @@ main.container {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
 }
@@ -690,12 +693,12 @@ main.container {
 }
 
 .research-card h3 {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.35;
 }
 
 .research-card__authors {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext0);
 }
 
@@ -705,7 +708,7 @@ main.container {
 }
 
 .research-card__topic {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
 }
 
@@ -713,7 +716,7 @@ main.container {
   margin-right: 6px;
   padding: 1px 7px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -724,7 +727,7 @@ main.container {
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.65;
   color: var(--subtext1);
 }
@@ -752,7 +755,7 @@ main.container {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent);
   border-bottom: 1px dashed currentColor;
   transition: gap 0.2s;
@@ -784,7 +787,7 @@ main.container {
 .tag {
   padding: 2px 8px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--tag);
   background: color-mix(in srgb, var(--tag) 14%, transparent);
@@ -841,7 +844,7 @@ main.container {
 }
 
 .now-empty {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .bento__now .card__head {
@@ -856,7 +859,7 @@ main.container {
   border: 0;
   border-bottom: 1px dashed currentColor;
   background: none;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--accent);
   cursor: pointer;
   transition: gap 0.2s;
@@ -906,7 +909,7 @@ main.container {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
 }
 
 .now-list__status {
@@ -932,7 +935,7 @@ main.container {
 
 .now-list__title {
   margin-top: 2px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -947,7 +950,7 @@ main.container {
 
 .now-list__detail {
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   line-height: 1.55;
   color: var(--subtext1);
 }
@@ -966,7 +969,7 @@ main.container {
   border: 1px solid transparent;
   border-radius: 7px;
   background: none;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--subtext1);
   cursor: pointer;
 }
@@ -1008,7 +1011,7 @@ main.container {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
   cursor: pointer;
 }
@@ -1025,7 +1028,7 @@ main.container {
 }
 
 .bento__connect p {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
 }
 
 .connect__actions {
@@ -1128,7 +1131,7 @@ main.container {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext1);
 }
 
@@ -1141,7 +1144,7 @@ main.container {
   background: var(--mantle);
   color: var(--text);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   resize: vertical;
 }
 
@@ -1158,7 +1161,7 @@ main.container {
 }
 
 .contact-form__error {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--red);
 }
 
@@ -1206,7 +1209,7 @@ main.container {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 8px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext1);
 }
 
@@ -1227,7 +1230,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
 }
 
 .commits li {
@@ -1285,7 +1288,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--subtext1);
 }
 
@@ -1328,7 +1331,7 @@ main.container {
 .gh-profile > span {
   display: flex;
   flex-direction: column;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 
@@ -1350,13 +1353,13 @@ main.container {
 }
 
 .gh-stats dt {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--subtext0);
 }
 
 .gh-stats dd {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -1372,13 +1375,13 @@ main.container {
 }
 
 .page__head h1 {
-  font-size: clamp(28px, 6vw, 36px);
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
   margin: 4px 0 8px;
 }
 
 .prompt {
   color: var(--accent);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .project-list {
@@ -1407,7 +1410,7 @@ main.container {
 }
 
 .project-detail__head h2 {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .project-detail__links {
@@ -1422,7 +1425,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
 }
 
@@ -1437,7 +1440,7 @@ main.container {
 }
 
 .project-detail__sub {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
   margin-bottom: 8px;
 }
@@ -1449,7 +1452,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .commit-log li {
@@ -1478,7 +1481,7 @@ main.container {
 
 .commit-log time {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .about__head {
@@ -1496,20 +1499,20 @@ main.container {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 680px;
+  max-width: 46rem;
   color: var(--subtext1);
   line-height: 1.8;
 }
 
 .toolbox {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 14px;
   margin: 0;
 }
 
 .toolbox dt {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 10px;
@@ -1525,7 +1528,7 @@ main.container {
 .chip {
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   background: var(--surface0);
   color: var(--subtext1);
 }
@@ -1556,7 +1559,7 @@ main.container {
 }
 
 .cv-hero h1 {
-  font-size: clamp(26px, 5vw, 34px);
+  font-size: clamp(1.625rem, 5vw, 2.125rem);
   margin: 2px 0 10px;
 }
 
@@ -1567,7 +1570,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
 }
 
@@ -1602,7 +1605,7 @@ main.container {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .cv-section__title svg {
@@ -1643,11 +1646,11 @@ main.container {
 }
 
 .timeline__head h3 {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .timeline__org {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent);
 }
 
@@ -1655,7 +1658,7 @@ main.container {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext1);
   font-variant-numeric: tabular-nums;
 }
@@ -1675,7 +1678,7 @@ main.container {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.65;
   color: var(--subtext1);
 }
@@ -1717,7 +1720,7 @@ main.container {
 }
 
 .cv-project__head h3 {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .cv-project__links {
@@ -1747,7 +1750,7 @@ main.container {
 .cv-stack li {
   padding: 2px 9px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 0.75rem;
   background: var(--surface0);
   color: var(--subtext1);
 }
@@ -1756,7 +1759,7 @@ main.container {
   display: inline-flex;
   list-style: none;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent);
   border-bottom: 1px dashed currentColor;
 }
@@ -1799,7 +1802,7 @@ main.container {
 }
 
 .cv-skills__row h3 {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   font-weight: 600;
   color: var(--subtext0);
 }
@@ -1816,7 +1819,7 @@ main.container {
 .cv-skills__row li {
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   background: var(--surface0);
   color: var(--subtext1);
 }
@@ -1831,7 +1834,7 @@ main.container {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: 0.7188rem;
   color: var(--subtext0);
 }
 
@@ -1855,11 +1858,11 @@ main.container {
 }
 
 .cv-langs strong {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .cv-langs span {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext0);
 }
 
@@ -1877,7 +1880,7 @@ main.container {
 }
 
 .cv-certs__group h3 {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent);
 }
 
@@ -1895,7 +1898,7 @@ main.container {
   gap: 12px;
   padding: 7px 0;
   border-bottom: 1px dashed var(--surface1);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
 }
 
@@ -1937,7 +1940,7 @@ main.container {
 
 .paper-back {
   align-self: flex-start;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .paper-page {
@@ -1960,12 +1963,12 @@ main.container {
   margin-left: 4px;
   padding: 1px 7px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .paper-hero h1 {
-  font-size: clamp(22px, 4.5vw, 30px);
+  font-size: clamp(1.375rem, 4.5vw, 1.875rem);
   line-height: 1.3;
 }
 
@@ -1981,17 +1984,17 @@ main.container {
 .paper-hero__authors li {
   display: flex;
   flex-direction: column;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.4;
 }
 
 .paper-hero__authors span {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--subtext0);
 }
 
 .paper-hero__meta {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext0);
 }
 
@@ -2010,14 +2013,14 @@ main.container {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 760px;
+  max-width: 52rem;
 }
 
 .paper-section h2 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 
 .paper-section h2 svg {
@@ -2025,13 +2028,13 @@ main.container {
 }
 
 .paper-section > p {
-  font-size: 14.5px;
+  font-size: 0.9062rem;
   line-height: 1.85;
   color: var(--subtext1);
 }
 
 .paper-section > .paper-section__note {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   color: var(--subtext0);
 }
 
@@ -2061,19 +2064,19 @@ main.container {
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--base);
   background: var(--accent);
 }
 
 .findings h3 {
-  font-size: 15px;
+  font-size: 0.9375rem;
   margin-bottom: 6px;
 }
 
 .findings p {
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.7;
   color: var(--subtext1);
 }
@@ -2101,7 +2104,7 @@ main.container {
 }
 
 .paper-figure figcaption {
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   line-height: 1.6;
   color: var(--subtext0);
 }
@@ -2134,7 +2137,7 @@ main.container {
   padding: 16px 18px;
   border-radius: var(--radius);
   background: var(--crust);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--subtext1);
 }
 
@@ -2215,7 +2218,7 @@ a.footer__stat:hover {
 
   .nav__links {
     gap: 12px;
-    font-size: 12.5px;
+    font-size: 0.7812rem;
   }
 
   .bento > .bento__connect,

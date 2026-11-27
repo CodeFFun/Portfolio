@@ -1,6 +1,5 @@
 "use server";
 
-import nodemailer from "nodemailer";
 import { siteConfig } from "@/config/site";
 
 export type ContactFields = { name: string; email: string; message: string };
@@ -9,15 +8,12 @@ export type ContactState =
   | { status: "idle" }
   | { status: "sent" }
   | { status: "error"; message: string; fields: ContactFields }
-  // SMTP isn't set up: the client offers a pre-filled mailto instead.
+  // No Formspree form set: the client offers a pre-filled mailto instead.
   | { status: "unconfigured"; fields: ContactFields };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Emails a contact-form message to `siteConfig.links.email`.
- * Needs SMTP_USER and SMTP_PASS (for Gmail: an app password); SMTP_HOST / SMTP_PORT default to Gmail.
- */
+/** Forwards a contact-form message to Formspree, which emails it to you. */
 export async function sendContact(_prev: ContactState, form: FormData): Promise<ContactState> {
   // Honeypot: real visitors never see or fill this field.
   if (form.get("company")) return { status: "sent" };
@@ -36,28 +32,24 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
     };
   }
 
-  const { SMTP_USER, SMTP_PASS, SMTP_HOST = "smtp.gmail.com", SMTP_PORT = "465" } = process.env;
-  if (!SMTP_USER || !SMTP_PASS) return { status: "unconfigured", fields };
+  const formId = siteConfig.contactForm;
+  if (!formId) return { status: "unconfigured", fields };
 
   try {
-    const port = Number(SMTP_PORT);
-    const transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    const res = await fetch(`https://formspree.io/f/${formId}`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: fields.name,
+        email: fields.email,
+        message: fields.message,
+        _subject: `Portfolio message from ${fields.name.replace(/[\r\n]+/g, " ")}`,
+      }),
     });
-    const name = fields.name.replace(/[\r\n]+/g, " ");
-    await transporter.sendMail({
-      from: { name: "Portfolio contact form", address: SMTP_USER },
-      to: siteConfig.links.email,
-      replyTo: { name, address: fields.email },
-      subject: `Portfolio message from ${name}`,
-      text: `${fields.message}\n\n— ${name} <${fields.email}>`,
-    });
+    if (!res.ok) throw new Error(`Formspree ${res.status}: ${await res.text()}`);
     return { status: "sent" };
   } catch (err) {
-    console.error("Contact email failed:", err);
+    console.error("Contact form failed:", err);
     return { status: "error", message: "Couldn't send right now. You can email me directly instead.", fields };
   }
 }
