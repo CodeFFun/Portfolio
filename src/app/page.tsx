@@ -31,8 +31,8 @@ export default async function Home() {
         <p className="hero__lead">
           I build <strong className="hl">machine-learning</strong> systems and{" "}
           <strong className="hl">full-stack</strong> products, and I&apos;m getting into{" "}
-          <Link href="/research">AI safety research</Link>, starting with my first paper from an Apart Research
-          hackathon. Lately I&apos;ve been training neural networks that{" "}
+          <Link href="/research">AI safety research</Link>, with two papers from Apart Research hackathons so far
+          on AI agents that collude. Lately I&apos;ve been training neural networks that{" "}
           <a href={repoUrl("simulation_basketball")} target="_blank" rel="noreferrer">simulate</a> and{" "}
           <a href={repoUrl("basketball_prediction")} target="_blank" rel="noreferrer">predict</a> basketball, and
           building <a href={repoUrl("FormFlow")} target="_blank" rel="noreferrer">FormFlow</a>, a form builder SaaS

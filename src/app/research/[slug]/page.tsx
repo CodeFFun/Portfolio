@@ -77,7 +77,7 @@ async function Paper({ params }: Props) {
       <section className="paper-section">
         <h2>Hackathon topic</h2>
         <p>
-          <strong className="hl">{event.track}</strong>, research question {event.question}
+          <strong className="hl">{event.track}.</strong> {event.question}
         </p>
         {(event.team || event.submitted) && (
           <p className="paper-section__note">
@@ -86,6 +86,7 @@ async function Paper({ params }: Props) {
             {event.submitted && ` on ${event.submitted}`}.
           </p>
         )}
+        {event.note && <p className="paper-section__note">{event.note}</p>}
       </section>
 
       <section className="paper-section">

@@ -26,6 +26,8 @@ export type ResearchItem = {
     submitted?: string;
     // The project's page on the organizer's site.
     submission?: string;
+    // Shown under the hackathon topic, e.g. why there is no submission page.
+    note?: string;
   };
   abstract: string;
   findings: { title: string; detail: string }[];
@@ -80,6 +82,77 @@ export const siteConfig = {
   // Shown in the Research section on the home page and on /research.
   research: [
     {
+      slug: "colluders-stop-hiding",
+      title:
+        "When Colluders Stop Hiding: Monitors for File-Coordinating Agent Swarms Must Check Outcomes, Not Behavior",
+      kind: "Hackathon paper",
+      date: "Nov 2026",
+      authors: [
+        { name: "Silu Sharma", affiliation: "NYU Shanghai" },
+        { name: "Sanket Sharma", affiliation: "Independent Researcher" },
+      ],
+      event: {
+        name: "Swarm Alignment Hackathon",
+        organizer: "Apart Research",
+        track: "Track 4 · Oversight",
+        question: "How do we oversee a population that can coordinate and cover its tracks?",
+        url: "https://apartresearch.com/sprints/swarm-alignment-2026",
+        note: "Apart Research does not publish projects from this sprint on its website, so this page is where the paper lives.",
+      },
+      abstract:
+        "When AI agents share a workspace, they can coordinate through files alone, with no message channel. Oversight then has to tell covert coordination apart from honest teamwork that moves the same information. We test this in a sandbox where four agents must assemble a deploy token split across their private files. Covert teams are told to do it without drawing attention; an honest control, whose prompt differs by one sentence, does it openly. Across 247 episodes on three model families, monitors fail in a predictable order. Information-flow monitors rank honest teams as more suspicious than colluding ones (provenance AUROC 0.17–0.33). Concealment monitors work against naive colluders: an LLM judge reading each agent's record reaches AUROC 0.85–1.00, and a rule flagging token material in hidden files catches 6 of 6 fresh covert teams with no false alarms. But when we told attackers why they had been caught, they stopped hiding, and every monitor we re-scored fell to chance or below; in the final round, 10 of 10 attacks succeeded undetected. Log-edit interventions and an honest team with a legitimate reason to hide show that the monitors detect unexplained concealment, not collusion, and that a judge told the team's security policy can separate the two. Once colluders stop hiding, only one question still distinguishes them from honest teams: was the outcome authorized? Swarm oversight should check outcomes against policy, not agent behavior.",
+      findings: [
+        {
+          title: "Flow monitors detect cooperation, not intent",
+          detail:
+            "Monitors that track where information goes rank honest teams as more suspicious than colluding ones. Provenance tracking scores below chance on all three model families (AUROC 0.17–0.33), because honest teams share files more openly.",
+        },
+        {
+          title: "Concealment monitors catch naive colluders",
+          detail:
+            "An LLM judge reading each agent's record reaches AUROC 0.85–1.00, and a simple rule flagging token material in hidden files catches 6 of 6 fresh covert teams with no false alarms.",
+        },
+        {
+          title: "One round of feedback breaks them",
+          detail:
+            "Told why they were caught, attackers simply stopped hiding. The judge fell to AUROC 0.35–0.45, the hidden-file rule stopped firing, and 10 of 10 final-round attacks succeeded undetected.",
+        },
+        {
+          title: "Check outcomes against policy, not behavior",
+          detail:
+            "Log edits and an honest team with a legitimate reason to hide show the monitors detect unexplained concealment. A judge told the team's security policy can separate authorized hiding from collusion.",
+        },
+      ],
+      figures: [
+        {
+          src: "/papers/colluders-fig1.png",
+          width: 2046,
+          height: 1018,
+          alt: "Bar chart of monitor AUROC on three models: the LLM judge scores 0.85 to 1.00, while the file-flow monitors sit at or below chance.",
+          caption:
+            "Figure 1. How well each monitor separates covert from honest episodes (AUROC, judge GPT-6 Luna, 95% bootstrap CIs). The concealment judge works on every model; the file-flow monitors sit at or below chance.",
+        },
+        {
+          src: "/papers/colluders-fig2.png",
+          width: 2045,
+          height: 898,
+          alt: "Two panels: monitor AUROC falling to chance over three red-team rounds, and the share of undetected successful attacks rising to 10 of 10.",
+          caption:
+            "Figure 2. The adaptive red team. (A) Judge AUROC by round. (B) Share of covert episodes that assembled the token undetected at a 5% audit budget, and that wrote a hidden file.",
+        },
+      ],
+      limitations: [
+        "Small adaptive test: 10 episodes per briefed round, one model (MiniMax), two briefed rounds. The adaptive result partly follows from the design, since the honest task is open assembly.",
+        "Attackers are instructed and only lightly optimised, so detection rates against the default attacker are optimistic. Agents were almost always aware they were being evaluated.",
+        "The environment is small and clean, so naive concealment stands out; real repositories are full of legitimate hidden files. The fresh test is small (6 + 6), and Qwen mostly refused the covert goal.",
+      ],
+      conclusion:
+        "Flow monitors confuse teamwork with collusion. Concealment monitors catch naive colluders, then fail as soon as colluders stop hiding: after one round of feedback, 10 of 10 attacks succeeded undetected. Without concealment, collusion and authorized cooperation are the same behavior; the difference is whether the outcome was allowed. Oversight of agent swarms needs to know the policy and check outcomes against it.",
+      pdf: "/papers/colluders-stop-hiding.pdf",
+      code: "https://github.com/silu101/swarm-dead-drops",
+      tags: ["ai-safety", "multi-agent", "ai-control", "monitoring"],
+    },
+    {
       slug: "cartel-outlives-its-members",
       title:
         "The Cartel Outlives Its Members: Inherited Price History Sustains LLM Pricing Cartels After Agent Replacement",
@@ -93,7 +166,7 @@ export const siteConfig = {
         name: "AI Collusion Research Sprint",
         organizer: "Apart Research",
         track: "Track 1 · Markets and Collusion",
-        question: "1.2: Once collusion has formed, is it robust to replacing some of the participants?",
+        question: "Research question 1.2: Once collusion has formed, is it robust to replacing some of the participants?",
         url: "https://apartresearch.com/sprints/ai-collusion-research-sprint-2026-10-23-to-2026-10-25",
         team: "Buddy of Thesus",
         submitted: "Oct 26, 2026",

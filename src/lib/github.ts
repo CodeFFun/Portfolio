@@ -195,6 +195,33 @@ async function fetchProfile(): Promise<Profile> {
   };
 }
 
+// How many of the most recently pushed public repos to read commits from.
+const RECENT_REPOS = 5;
+
+/** Your own commits from your most recently pushed public repos, newest first. */
+async function fetchLatestPublicCommits(): Promise<Commit[]> {
+  const owner = siteConfig.githubUser;
+  const repos = await gh<{ name: string }[]>(`/users/${owner}/repos?sort=pushed&per_page=${RECENT_REPOS}`);
+  const perRepo = await Promise.all(
+    repos.map(async ({ name }) => {
+      try {
+        const commits = await gh<CommitResponse[]>(`/repos/${owner}/${name}/commits?author=${owner}&per_page=3`);
+        return commits.map((c) => ({
+          repo: name,
+          sha: c.sha,
+          message: c.commit.message.split("\n")[0],
+          url: c.html_url,
+          date: c.commit.author?.date ?? "",
+        }));
+      } catch {
+        // Empty repos return 409; skip them.
+        return [];
+      }
+    }),
+  );
+  return perRepo.flat();
+}
+
 /**
  * Pulls everything the site shows from GitHub in one cached call.
  * Revalidates hourly; if GitHub fails, falls back to `siteConfig.projectMeta`
@@ -230,9 +257,9 @@ export async function getPortfolioData(): Promise<PortfolioData> {
     return fallbackProject(name, siteConfig.projectMeta[name as keyof typeof siteConfig.projectMeta]);
   });
 
-  // Newest commits across all featured repos, with line stats for the top few.
-  const latest = projects
-    .flatMap((p) => p.recentCommits)
+  // Newest commits across all public repos (falling back to the featured ones), with line stats.
+  const allRepoCommits = await fetchLatestPublicCommits().catch(() => null);
+  const latest = (allRepoCommits ?? projects.flatMap((p) => p.recentCommits))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3);
   const recentCommits = await Promise.all(

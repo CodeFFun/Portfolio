@@ -9,8 +9,8 @@ export function CommitsCard({ commits }: { commits: Commit[] }) {
         <h2 id="commits-title" className="card__title">
           <Activity size={15} aria-hidden /> Recent Commits
         </h2>
-        <span className="card__hint" title="Latest commits across the featured repositories">
-          [featured]
+        <span className="card__hint" title="My latest commits across all public repositories">
+          [all repos]
         </span>
       </div>
 

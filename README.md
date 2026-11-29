@@ -3,7 +3,8 @@
 **AI/ML Engineer · Aspiring AI Safety Researcher · Full-Stack Developer**
 📍 Kathmandu, Nepal
 
-I build machine-learning systems and full-stack products, and I'm getting into AI safety research. Lately I've
+I build machine-learning systems and full-stack products, and I'm getting into AI safety research, with two
+papers from Apart Research hackathons on AI agents that collude. Lately I've
 been training neural networks that simulate and predict basketball, and building FormFlow, a form builder SaaS
 with teams and billing.
 
@@ -42,6 +43,18 @@ rotation, and a CI/CD pipeline that builds Docker images and deploys to AWS EC2 
 ---
 
 ## Research
+
+### When Colluders Stop Hiding: Monitors for File-Coordinating Agent Swarms Must Check Outcomes, Not Behavior
+
+*Silu Sharma, Sanket Sharma* · Apart Research, Swarm Alignment Hackathon · Nov 2026 · hackathon paper, not peer-reviewed
+
+AI agents sharing a workspace can coordinate through files alone. In a sandbox where four agents secretly
+assemble a split deploy token, monitors that track information flow flagged honest teams more than colluding
+ones, and monitors that look for concealment caught naive colluders but failed once attackers learned to stop
+hiding: 10 of 10 final-round attacks went undetected. Oversight of agent swarms has to check outcomes against
+policy, not agent behavior.
+
+[Read the paper (PDF)](public/papers/colluders-stop-hiding.pdf) · [Code & data](https://github.com/silu101/swarm-dead-drops)
 
 ### [The Cartel Outlives Its Members: Inherited Price History Sustains LLM Pricing Cartels After Agent Replacement](https://apartresearch.com/sprints/projects/the-cartel-outlives-its-members-inherited-price-history-sustains-llm-pricing-cartels-after-agent-replacement-ggns)
 
